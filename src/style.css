@@ -1,0 +1,102 @@
+/* ============================================================================
+   BLOOM.exe — Full-screen flower styling
+   ============================================================================ */
+
+:root {
+  --bg-void: #000000;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+.app-shell,
+.visual-pane,
+.canvas-host {
+  width: 100%;
+  height: 100%;
+}
+
+html,
+body {
+  overflow: hidden;
+  background: #000;
+}
+
+.app-shell {
+  position: relative;
+  overflow: hidden;
+}
+
+.visual-pane {
+  position: relative;
+  background: #000;
+}
+
+.canvas-host {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas-host canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.fairy-ring {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fairy-name {
+  position: absolute;
+  opacity: 0;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  font-size: clamp(11px, 1.25vw, 19px);
+  font-weight: 400;
+  letter-spacing: .38em;
+  text-indent: .38em;
+  color: rgba(255, 225, 241, .82);
+  white-space: nowrap;
+  text-shadow:
+    0 0 8px rgba(255, 164, 210, .72),
+    0 0 20px rgba(255, 92, 169, .38);
+  animation: fairyFade 5.8s ease-in-out infinite;
+}
+
+.fairy-name--1 { top: 7%; left: 5%; animation-delay: 0s; }
+.fairy-name--2 { top: 18%; right: 4%; animation-delay: .6s; }
+.fairy-name--3 { top: 34%; left: 3%; animation-delay: 1.2s; }
+.fairy-name--4 { top: 48%; right: 3%; animation-delay: 1.8s; }
+.fairy-name--5 { bottom: 32%; left: 5%; animation-delay: 2.4s; }
+.fairy-name--6 { bottom: 17%; right: 5%; animation-delay: 3s; }
+.fairy-name--7 { bottom: 7%; left: 16%; animation-delay: 3.6s; }
+.fairy-name--8 { bottom: 7%; right: 16%; animation-delay: 4.2s; }
+.fairy-name--9 { top: 7%; left: 78%; animation-delay: 4.8s; }
+.fairy-name--10 { bottom: 7%; left: 50%; transform: translateX(-50%); animation-delay: 5.4s; }
+
+@keyframes fairyFade {
+  0%, 100% { opacity: 0; filter: blur(4px); }
+  28%, 72% { opacity: .72; filter: blur(0); }
+  50% { opacity: .95; }
+}
+
+@media (max-width: 700px) {
+  .fairy-name { font-size: 10px; letter-spacing: .25em; }
+  .fairy-name--9,
+  .fairy-name--10 { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fairy-name { animation: none; opacity: .55; }
+}
